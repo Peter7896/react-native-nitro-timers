@@ -2,9 +2,26 @@ import { View, StyleSheet } from 'react-native';
 import { NitroTimerView } from 'react-native-nitro-timer';
 
 export default function App() {
+  const endTime = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+
   return (
     <View style={styles.container}>
-      <NitroTimerView color="#32a852" style={styles.box} />
+      <NitroTimerView
+        endTime={endTime}
+        autoStart={true}
+        criticalThreshold={300}
+        format="HH:MM:SS"
+        showDays={true}
+        hideZeroHours={false}
+        fontSize={16}
+        textColor="#32a852"
+        criticalColor="#FF0000"
+        fontWeight="normal"
+        textAlign="center"
+        pauseWhenNotVisible={false}
+        continueInBackground={true}
+        style={styles.box}
+      />
     </View>
   );
 }
